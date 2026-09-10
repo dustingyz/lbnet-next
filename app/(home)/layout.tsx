@@ -17,6 +17,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { limelight, zenKakuGothicNew, inconsolata } from "@/utils/fonts";
+import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -49,22 +50,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <div
-            className={cn("h-screen flex-1 flex flex-col", limelight.className)}
+            className={cn("flex flex-col h-screen flex-1", limelight.className)}
           >
-            <header className="TopBar flex flex-col h-12.5 w-full sticky top-0 bg-(--color-background)">
-              <div className={cn("flex flex-1 p-2")}>
-                <Link href="/" className="flex items-center">
-                  <div className="flex font-bold text-2xl text-center justify-center px-2">
-                    Limbre.net
+            <div className="h-0 sticky top-0">
+              <header className="TopBar flex flex-col">
+                <Card className="py-0 rounded-xs">
+                  <div className={cn("flex flex-1 p-2")}>
+                    <Link href="/" className="flex items-center">
+                      <div className="flex font-bold text-2xl text-center justify-center px-2">
+                        Limbre.net
+                      </div>
+                    </Link>
+                    <NaviMenu />
                   </div>
-                </Link>
-                <NaviMenu />
-              </div>
-              <Separator />
-            </header>
+                  {/* <Separator /> */}
+                </Card>
+              </header>
+            </div>
 
             {/* main scroll area */}
-            <div className="flex flex-col flex-1 items-center justify-center overflow-y-auto">
+            {/* <div className="overflow-auto"></div> */}
+            <div className="flex flex-col items-center justify-center w-full top-0 min-h-screen pt-12.5">
               {/* <header className="TopBar flex flex-col absolute top-0 left-0 right-0 z-10 h-12.5 w-full sticky"> */}
 
               <main
@@ -75,9 +81,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 {children}
               </main>
-              <footer className={cn(
+              <footer
+                className={cn(
                   "w-full max-w-3xl justify-between lg:max-w-4xl md:px-0 px-4 mt-2",
-                )}>
+                )}
+              >
                 <Separator />
 
                 <div className="flex flex-col justify-between items-center w-full">
