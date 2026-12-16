@@ -85,6 +85,10 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* app defined */
+  /* --hl-code-color: var(--shiki-light); */
+  --article-size: 16px;
 }
 
 .dark {
@@ -98,6 +102,7 @@
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
@@ -119,6 +124,8 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --article-size: 16px;
 }
 
 @layer base {
@@ -137,11 +144,42 @@
   }
 }
 
+.typeset {
+  @media (min-width: 1px) {
+    font-size: var(--typeset-size);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 900;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --article-size: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --article-size: 18px;
+  }
+}
+
 .typeset-docs {
   --typeset-font-body: var(--font-zen-kaku-gothic-bold);
   --typeset-font-heading: var(--font-zen-kaku-gothic-bold);
   --typeset-font-mono: var(--font-inconsolata);
-  --typeset-size: 16px;
+  /* --typeset-size: 16px; */
+  --typeset-size: var(--article-size);
   --typeset-leading: 1.6;
   --typeset-flow: 2em;
+}
+
+.hl-code span {
+  color: var(--shiki-light);
+}
+
+.dark .hl-code span {
+  color: var(--shiki-dark);
 }

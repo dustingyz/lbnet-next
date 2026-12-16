@@ -1,4 +1,4 @@
-import { Limelight, Zen_Kaku_Gothic_New, Inconsolata } from "next/font/google";
+import { Inconsolata, Limelight, Zen_Kaku_Gothic_New } from "next/font/google";
 
 // export const zenKakuGothicNew = Zen_Kaku_Gothic_New({
 //   variable: "--font-zen-kaku-gothic",
@@ -9,7 +9,7 @@ import { Limelight, Zen_Kaku_Gothic_New, Inconsolata } from "next/font/google";
 export const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   variable: "--font-zen-kaku-gothic-bold",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "700", "900"],
 });
 
 export const limelight = Limelight({

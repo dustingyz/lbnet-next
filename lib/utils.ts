@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { DummyData } from "./const-data";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -17,9 +18,20 @@ const DUMMY_MD = `# 1. 常用Markdownサンプルの見出し
 1. 番号付きアイテム1
 2. 番号付きアイテム2
 
+### heading3
+
+#### heading4
+
+##### heading5
+
+###### heading6
+
+
 ## 引用とリンク・画像
 > これは引用文です。
 > 複数行にまたがる引用も可能です。
+>
+> > test
 
 [Googleへのリンク](https://google.com)
 
@@ -90,7 +102,10 @@ if __name__ == "__main__":
     squares = [x**2 for x in range(5)]
     print(greet("Python"))
     print(f"Squares: {squares}")
-\`\`\``;
+\`\`\`
+
+人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、
+`;
 
 export const dummyData = async (post_id: string) => {
   const duration = Math.random() * 100 + 200;
@@ -101,6 +116,47 @@ export const dummyData = async (post_id: string) => {
       } else {
         resolve(`This is a post with id: ${post_id}`);
       }
+    }, duration);
+  });
+
+  return await promise;
+};
+
+export const dummyPosts = async (
+  pages?: number,
+  sort?: number,
+): Promise<DummyData[]> => {
+  const duration = Math.random() * 100 + 200;
+
+  const promise: Promise<DummyData[]> = new Promise((resolve) => {
+    setTimeout(() => {
+      const data: DummyData[] = Array.from({ length: 10 }).map((_, idx) => {
+        if (idx === 1) {
+          return {
+            _id: `${idx}`,
+            url: "/post/markdown",
+            title: "markdown test 平等で譲ることのでき",
+            summary: "",
+            author: "korvo",
+            post_date: new Date("2026-01-01T12:34:56Z"),
+            update_date: new Date("2026-01-01T12:34:56Z"),
+            keywords: "Markdown",
+            thumb_url: "/favicon.ico",
+          };
+        }
+        return {
+          _id: `${idx}`,
+          url: "/post/123",
+          title:
+            "人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、",
+          summary: "",
+          author: "korvo",
+          post_date: new Date("2026-01-01T12:34:56Z"),
+          update_date: new Date("2026-01-01T12:34:56Z"),
+          keywords: "Foo,Bar,Ferris,Crustacean",
+        };
+      });
+      resolve(data);
     }, duration);
   });
 
